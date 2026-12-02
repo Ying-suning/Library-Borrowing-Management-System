@@ -1,64 +1,52 @@
-#ifndef BOOKMALL_H
-#define BOOKMALL_H
-
-#include "Student.h"
-#include "Resource.h"
+#pragma once
+#include <string>
 #include <vector>
-#include <iostream>
+#include "Resource.h"
+#include "Reader.h"
 using namespace std;
 
-const int MAX_STUS = 10;
-const int MAX_RESOURCES = 20; // ¼ÙÉè×î¶à20¸ö×ÊÔ´
-
-class BookMall {
+// å›¾ä¹¦é¦†ç±»ï¼ˆç»„åˆç±»ï¼‰ï¼šç”¨ vector ç»Ÿä¸€ç»„ç»‡èµ„æºä¸å€Ÿé˜…äºº
+class BookMall
+{
 private:
-    Resource* m_resources[MAX_RESOURCES];
-    int m_resCount;
+    vector<Resource*> m_resources;   // åŸºç±»æŒ‡é’ˆå®¹å™¨ï¼Œç»Ÿä¸€ç®¡ç†å„ç±»èµ„æº
+    vector<Reader*> m_readers;       // åŸºç±»æŒ‡é’ˆå®¹å™¨ï¼Œç»Ÿä¸€ç®¡ç†å­¦ç”Ÿ/æ•™å¸ˆ
+    string m_resFile;
+    string m_readerFile;
 
-    // Ñ§ÉúÊı×é
-    Student m_stus[MAX_STUS];
-    int m_stuCount;
+    int findResourceIndex(const string& id) const;
+    int findReaderIndex(const string& id) const;
+    void initDefaultData();
 
 public:
-    BookMall();
-
-    // Îö¹¹º¯Êı£º±ØĞëÊÍ·ÅÖ¸ÕëÖ¸ÏòµÄÄÚ´æ£¬·ÀÖ¹ÄÚ´æĞ¹Â©
+    BookMall(const string& resFile = "library_data.txt",
+             const string& readerFile = "reader_data.txt");
     ~BookMall();
 
-    // Ìí¼Ó×ÊÔ´£¨²ÎÊı±ä³É»ùÀàÖ¸Õë£¬ÊµÏÖÒÀÀµµ¹ÖÃ£©
-    void addResource(Resource* res);
+    BookMall(const BookMall&) = delete;
+    BookMall& operator=(const BookMall&) = delete;
 
-    // Õ¹Ê¾ËùÓĞ×ÊÔ´£¨¶àÌ¬µ÷ÓÃ£©
-    void showAllResources() const;
-
-    // ²éÕÒ×ÊÔ´£¨·µ»Ø»ùÀàÖ¸Õë£©
+    // èµ„æºçš„å¢åˆ æ”¹æŸ¥
+    bool addResource(Resource* res);
+    bool removeResource(const string& id, string& msg);
+    bool increaseStock(const string& id, int n, string& msg);
     Resource* findResourceById(const string& id);
+    bool hasResourceId(const string& id) const;
+    void showAllResources() const;
+    const vector<Resource*>& getResources() const { return m_resources; }
 
-    void addStudent(const Student& s) {
-        if (m_stuCount >= MAX_STUS) {
-            cout << "Ñ§ÉúÃû¶îÒÑÂú£¡" << endl;
-            return;
-        }
-        m_stus[m_stuCount++] = s;
-    }
-    void showAllStudents() const {
-        cout << "\n======== ËùÓĞÑ§Éú ========" << endl;
-        for (int i = 0; i < m_stuCount; i++) {
-            cout << "--- µÚ" << i + 1 << "¸öÑ§Éú ---" << endl;
-            m_stus[i].showStudentInfo();
-        }
-    }
-    Student* findStudentById(const string& id) {
-        for (int i = 0; i < m_stuCount; i++) {
-            if (m_stus[i].getStuId() == id) return &m_stus[i];
-        }
-        return nullptr;
-    }
+    // å€Ÿé˜…äººç®¡ç†
+    bool addReader(Reader* r, string& msg);
+    Reader* findReaderById(const string& id);
+    bool hasReaderId(const string& id) const;
+    Reader* login(const string& id, const string& password);
+    void showAllReaders() const;
 
+    // å€Ÿè¿˜
+    bool borrowResource(const string& readerId, const string& resId, string& msg);
+    bool returnResource(const string& readerId, const string& resId, string& msg);
 
-    // --- ½è»¹Âß¼­ ---
-    bool borrowResource(const string& stuId, const string& resId);
-    bool returnResource(const string& stuId, const string& resId);
+    // æ–‡ä»¶å­˜å–
+    void load();
+    void save() const;
 };
-
-#endif

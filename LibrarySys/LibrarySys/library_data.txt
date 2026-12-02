@@ -1,0 +1,5 @@
+BOOK|1495584|C++程序设计|1|978-7-111-24212-3|晓晓|人民邮电出版社|59|420
+MAGAZINE|M001|计算机学报|5|2026年第3期
+ERESOURCE|E001|C++教学视频|1|https://example.com/cpp
+ERESOURCE|E003|你你你|8|dddd
+MAGAZINE|1234|杂志1|5|T12

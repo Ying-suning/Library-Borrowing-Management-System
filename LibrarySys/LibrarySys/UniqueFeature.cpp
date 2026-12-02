@@ -1,18 +1,24 @@
 #include "UniqueFeature.h"
 #include <iostream>
 
-UniqueFeature::~UniqueFeature(){}
+UniqueFeature::~UniqueFeature() {}
 
-void UniqueFeature::addBook(Resource* b) { bookList.push_back(b); }
+void UniqueFeature::addBook(Resource* b)
+{
+    bookList.push_back(b);
+}
 
 void UniqueFeature::execute()
 {
-    cout << "\n====ÌØÉ«¹¦ÄÜ£¨µ±Ç°¿É½èÔÄ×ÊÔ´£©====\n";
+    cout << "\n==== ç‰¹è‰²åŠŸèƒ½ï¼šå½“å‰å¯å€Ÿé˜…èµ„æº ====" << endl;
+    int count = 0;
     for (Resource* r : bookList)
     {
         if (r->getBorrowState())
         {
             r->showInfo();
+            ++count;
         }
     }
+    if (count == 0) cout << "å½“å‰æ²¡æœ‰å¯å€Ÿé˜…çš„èµ„æºã€‚" << endl;
 }

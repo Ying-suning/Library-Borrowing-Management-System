@@ -1,23 +1,14 @@
 #pragma once
-#include <string>
-#include <vector>
-#include "Resource.h"
-using namespace std;
+#include "Reader.h"
 
-class Student {
-private:
-    string stuId;
-    string stuName;
-    int borrowCount;
-    vector<string> borrowedIds;
+// 学生借阅人：最大借阅 5 本，期限 30 天，逾期每天 0.5 元
+class Student : public Reader
+{
 public:
-    Student() : borrowCount(0) {}
-    Student(string id, string name);
+    Student(string id, string name, string dept, string password,
+            int maxBorrow = 5, int borrowDays = 30);
 
-    string getStuId() const { return stuId; }
-    int getBorrowCount() const { return borrowCount; }
-
-    bool borrowResource(Resource* res);
-    bool returnResource(Resource* res);
-    void showStudentInfo() const;
+    string getRole() const override { return "学生"; }
+    string getType() const override { return "STUDENT"; }
+    double fineRate() const override { return 0.5; }
 };

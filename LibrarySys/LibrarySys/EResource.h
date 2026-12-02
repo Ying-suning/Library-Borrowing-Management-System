@@ -4,11 +4,15 @@
 class EResource : public Resource
 {
 private:
-    string m_link;
+    string m_link;   // 访问链接
+
 public:
-    EResource(string name, string link, string id, bool state);
+    EResource(string name, string link, string id, int stock = 1);
+
+    string getLink() const { return m_link; }
 
     void showInfo() const override;
-    bool borrowResource() override;
-    void returnResource() override;
+    string getType() const override { return "ERESOURCE"; }
+    string serialize() const override;
+    void modify() override;
 };

@@ -1,30 +1,29 @@
 #include "EResource.h"
+#include <sstream>
 
-EResource::EResource(string name, string link, string id, bool state)
-    : Resource(id, name, state), m_link(link)
+EResource::EResource(string name, string link, string id, int stock)
+    : Resource(id, name, stock), m_link(link)
 {
-}
-
-bool EResource::borrowResource()
-{
-    if (m_state)
-    {
-        m_state = false;
-        return true;
-    }
-    return false;
-}
-
-void EResource::returnResource()
-{
-    m_state = true;
 }
 
 void EResource::showInfo() const
 {
-    cout << "----µç×Ó×ÊÔ´ÐÅÏ¢----" << endl;
-    cout << "×ÊÔ´Ãû³Æ£º" << m_name << endl;
-    cout << "·ÃÎÊÁ´½Ó£º" << m_link << endl;
-    cout << "×ÊÔ´±àºÅ£º" << m_id << endl;
-    cout << "×´Ì¬£º" << (m_state ? "¿É·ÃÎÊ" : "ÒÑÊ§Ð§/½è³ö") << endl;
+    cout << "----ç”µå­èµ„æºä¿¡æ¯----" << endl;
+    cout << "èµ„æºç¼–å·ï¼š" << m_id << "  èµ„æºåç§°ï¼š" << m_name << endl;
+    cout << "è®¿é—®é“¾æŽ¥ï¼š" << m_link << endl;
+    cout << "åº“å­˜ï¼š" << m_stock << " ä»½  çŠ¶æ€ï¼š" << (getBorrowState() ? "å¯å€Ÿ" : "å·²å€Ÿå®Œ") << endl;
+}
+
+string EResource::serialize() const
+{
+    ostringstream oss;
+    oss << getType() << '|' << m_id << '|' << m_name << '|' << m_stock << '|' << m_link;
+    return oss.str();
+}
+
+void EResource::modify()
+{
+    Resource::modify();
+    string link = readLine("æ–°è®¿é—®é“¾æŽ¥ï¼ˆç›´æŽ¥å›žè½¦ä¿æŒä¸å˜ï¼‰ï¼š");
+    if (!link.empty()) m_link = link;
 }
